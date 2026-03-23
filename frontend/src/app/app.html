@@ -1,0 +1,15 @@
+@if (!isLoginPage) {
+  <app-header></app-header>
+}
+
+@if (showPadding) {
+  <div class="pt-20">
+    <router-outlet />
+  </div>
+} @else {
+  <router-outlet />
+}
+
+@if (showFooter) {
+  <app-footer></app-footer>
+}

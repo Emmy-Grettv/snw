@@ -1,0 +1,12 @@
+/* Hero Section */
+:host {
+    display: block;
+}
+
+.hero-section {
+    min-height: clamp(480px, 70vh, 700px);
+    display: flex;
+    align-items: center;
+}
+
+

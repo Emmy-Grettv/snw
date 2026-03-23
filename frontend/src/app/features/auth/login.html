@@ -1,0 +1,69 @@
+<div class="relative h-screen w-full overflow-hidden">
+  <!-- Full page background - zoomed in -->
+  <div 
+    class="absolute inset-0 bg-cover bg-center"
+    style="background-image: url('/assets/others/bg.jpg'); background-size: 550%;"
+  ></div>
+
+  <!-- Gray shadow under header - more visible -->
+  <div class="absolute top-0 left-0 right-0 h-20 z-[60]" style="box-shadow: 0 4px 20px 0 rgba(0,0,0,0.3); background: linear-gradient(to bottom, rgba(100,100,100,0.4), transparent);"></div>
+
+  <!-- Content: Left image + Right form -->
+  <div class="relative z-50 h-full flex">
+    <!-- Left Section: auth.png Image -->
+    <div class="w-1/2 h-full pt-20">
+      <img 
+        src="/assets/others/auth.png" 
+        alt="Login Illustration" 
+        class="w-full h-full object-cover"
+      >
+    </div>
+
+    <!-- Right Section: Form with white background -->
+    <div class="w-1/2 h-full flex items-center justify-center pt-52">
+      <div class="bg-white rounded-lg p-4 md:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.15)] w-full max-w-[460px] mx-4">
+        <div class="text-center mb-8">
+          <h1 class="text-3xl font-semibold text-slate-800 mb-3">{{ ts.translate('auth.request_otp_title') }}</h1>
+          <p class="text-slate-500 text-sm">{{ ts.translate('auth.request_otp_sub') }}</p>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <label for="phoneNumber" class="block text-sm font-medium text-[#6b7280] mb-2">{{ ts.translate('home.phone_number') }}</label>
+            <div class="relative">
+              <input 
+                id="phoneNumber"
+                type="text" 
+                [(ngModel)]="phoneNumber"
+                maxlength="10"
+                placeholder="{{ ts.translate('auth.phone_placeholder') }}"
+                class="w-full px-4 py-2 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-400 transition-all text-slate-700 placeholder:text-gray-400 placeholder:text-sm "
+                (keypress)="($event.charCode >= 48 && $event.charCode <= 57)"
+              >
+              <div class="flex justify-end mt-1">
+                <span class="text-xs text-slate-400">{{ phoneNumber.length }}/10</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <button 
+              (click)="requestOtp()"
+              [disabled]="!isValid"
+              class="w-full py-2 px-4 rounded-md font-semibold transition-all duration-200 text-sm"
+              [ngClass]="isValid ? 'bg-[#b35359] text-white border border-rose-200 hover:bg-[#77222b]' : 'bg-[#e1bbbd] text-white cursor-not-allowed'"
+            >
+              {{ ts.translate('auth.request_otp_btn') }}
+            </button>
+            <button 
+              (click)="cancel()"
+              class="w-full py-1 px-4 rounded-md font-semibold border border-slate-200 text-slate-600 hover:bg-[#f3faf7] transition-all duration-200 text-sm"
+            >
+              {{ ts.translate('auth.cancel') }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

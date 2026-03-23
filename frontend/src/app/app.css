@@ -1,0 +1,7 @@
+app-root {
+  display: block;
+}
+
+router-outlet ~ * {
+  padding-top: 80px;
+}

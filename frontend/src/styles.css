@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+}
+
+html, body, * {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  /* color: #ffffff; */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #4b5563; /* Gray-600 */
+  margin: 0;
+}
+
+/* Hide default calendar picker icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+/* Hide native date parts until value is set */
+input[type="date"]:not(:focus):not(.has-value)::-webkit-datetime-edit-year-field,
+input[type="date"]:not(:focus):not(.has-value)::-webkit-datetime-edit-month-field,
+input[type="date"]:not(:focus):not(.has-value)::-webkit-datetime-edit-day-field,
+input[type="date"]:not(:focus):not(.has-value)::-webkit-datetime-edit-text {
+  color: transparent !important;
+}
+
+input[type="date"] {
+  position: relative;
+  min-height: 48px;
+}

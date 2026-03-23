@@ -1,0 +1,1017 @@
+<div class="min-h-screen bg-gray-50 py-12 px-4 font-sans">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-12 py-10 rounded-2xl  animate-fade-in">
+      <h1 class="text-3xl font-extrabold text-white uppercase tracking-wider mb-2">{{ ts.translate('form.group_life_insurance') }}</h1>
+      <h2 class="text-lg font-medium text-white/80 uppercase tracking-widest">{{ ts.translate('form.member_declaration') }}</h2>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+
+      <!-- Stepper -->
+      <div class="px-6 py-8 border-b border-gray-100">
+        <div class="flex items-center justify-between max-w-4xl mx-auto">
+          @for (step of steps; track step.number) {
+          <div class="flex items-center gap-3 px-4 py-2 rounded-xl transition-all"
+            [class.bg-[#fdf2f2]]="currentStep() === step.number"
+            [class.bg-transparent]="currentStep() !== step.number">
+
+            <!-- Step Number Circle -->
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all shrink-0"
+              [class.bg-[#14b8a6]]="currentStep() > step.number" 
+              [class.bg-[#991a21]]="currentStep() === step.number"
+              [class.bg-[#e9ecef]]="currentStep() < step.number" 
+              [class.text-white]="currentStep() >= step.number"
+              [class.text-[#495057]]="currentStep() < step.number">
+              @if (currentStep() > step.number) {
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              } @else {
+              {{ step.number }}
+              }
+            </div>
+
+            <!-- Step Title -->
+            <span class="text-sm font-medium transition-all whitespace-nowrap" 
+              [class.text-[#374151]]="currentStep() >= step.number"
+              [class.text-gray-400]="currentStep() < step.number">
+              {{ step.title }}
+            </span>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <div class="p-8 md:p-12">
+
+        <!-- Step 1: Information -->
+        @if (currentStep() === 1) {
+        <div class="animate-fade-in">
+          <h3 class="text-lg font-extrabold text-[#3b4a5a] uppercase mb-8 tracking-tight">1. {{ ts.translate('form.personal_details') }}</h3>
+
+          <form [formGroup]="personalDetailsForm" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+
+            <!-- National ID -->
+            <div class="relative">
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.national_id') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="text" formControlName="nationalId" maxlength="16"
+                class="w-full border rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(personalDetailsForm, 'nationalId', 'required')"
+                [class.border-red-200]="hasError(personalDetailsForm, 'nationalId', 'required')"
+                [class.focus:ring-red-100]="hasError(personalDetailsForm, 'nationalId', 'required')"
+                [class.bg-white]="!hasError(personalDetailsForm, 'nationalId', 'required')"
+                [class.border-gray-200]="!hasError(personalDetailsForm, 'nationalId', 'required')"
+                [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'nationalId', 'required')"
+                placeholder="Enter national ID or passport number">
+              
+              @if (hasError(personalDetailsForm, 'nationalId', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide national ID or passport number</span>
+                </div>
+              }
+
+              <div class="text-right text-[10px] text-gray-400 mt-1 uppercase">
+                {{ personalDetailsForm.get('nationalId')?.value?.length || 0 }}/16
+              </div>
+            </div>
+
+            <!-- Full Name -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.full_name') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="text" formControlName="fullName"
+                class="w-full border rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(personalDetailsForm, 'fullName', 'required')"
+                [class.border-red-200]="hasError(personalDetailsForm, 'fullName', 'required')"
+                [class.focus:ring-red-100]="hasError(personalDetailsForm, 'fullName', 'required')"
+                [class.bg-white]="!hasError(personalDetailsForm, 'fullName', 'required')"
+                [class.border-gray-200]="!hasError(personalDetailsForm, 'fullName', 'required')"
+                [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'fullName', 'required')"
+                placeholder="Enter full name as per ID">
+              
+              @if (hasError(personalDetailsForm, 'fullName', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide full name (as per id)</span>
+                </div>
+              }
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="relative">
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.dob') }} <span class="text-red-500">*</span>
+              </label>
+              <div class="relative cursor-pointer group h-[48px]" (click)="dobInput.showPicker()">
+                <!-- Visible UI -->
+                <div class="absolute inset-0 border rounded-lg px-4 py-3 text-sm flex items-center justify-between transition-all bg-white"
+                  [class.bg-red-50/50]="hasError(personalDetailsForm, 'dateOfBirth', 'required')"
+                  [class.border-red-200]="hasError(personalDetailsForm, 'dateOfBirth', 'required')"
+                  [class.border-gray-200]="!hasError(personalDetailsForm, 'dateOfBirth', 'required')"
+                  [class.ring-1]="personalDetailsForm.get('dateOfBirth')?.value"
+                  [class.ring-gray-300]="personalDetailsForm.get('dateOfBirth')?.value && !hasError(personalDetailsForm, 'dateOfBirth', 'required')"
+                  [class.ring-red-100]="personalDetailsForm.get('dateOfBirth')?.value && hasError(personalDetailsForm, 'dateOfBirth', 'required')">
+                  
+                  <span class="text-[#535c6a]" [class.text-transparent]="!personalDetailsForm.get('dateOfBirth')?.value">
+                    {{ formatDate(personalDetailsForm.get('dateOfBirth')?.value) }}
+                  </span>
+
+                  <button type="button" class="h-full px-4 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors border-l border-gray-100 bg-gray-50/50 group-hover:bg-gray-100/50 -mr-4 rounded-r-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Hidden Native Input -->
+                <input #dobInput type="date" formControlName="dateOfBirth"
+                  class="absolute inset-0 w-full h-full opacity-0 pointer-events-none">
+              </div>
+              @if (hasError(personalDetailsForm, 'dateOfBirth', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide date of birth</span>
+                </div>
+              }
+            </div>
+
+            <!-- Gender -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.gender') }} <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <select formControlName="gender"
+                  class="w-full border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-1 transition-all appearance-none bg-white cursor-pointer"
+                  [class.bg-red-50/50]="hasError(personalDetailsForm, 'gender', 'required')"
+                  [class.border-red-200]="hasError(personalDetailsForm, 'gender', 'required')"
+                  [class.focus:ring-red-100]="hasError(personalDetailsForm, 'gender', 'required')"
+                  [class.border-gray-200]="!hasError(personalDetailsForm, 'gender', 'required')"
+                  [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'gender', 'required')">
+                  <option value="" disabled>Select gender</option>
+                  @for (gender of genders; track gender) {
+                  <option [value]="gender">{{ gender }}</option>
+                  }
+                </select>
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </div>
+              </div>
+              @if (hasError(personalDetailsForm, 'gender', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please select gender</span>
+                </div>
+              }
+            </div>
+
+            <!-- Marital Status -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.marital_status') }} <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <select formControlName="maritalStatus"
+                  class="w-full border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-1 transition-all appearance-none bg-white cursor-pointer"
+                  [class.bg-red-50/50]="hasError(personalDetailsForm, 'maritalStatus', 'required')"
+                  [class.border-red-200]="hasError(personalDetailsForm, 'maritalStatus', 'required')"
+                  [class.focus:ring-red-100]="hasError(personalDetailsForm, 'maritalStatus', 'required')"
+                  [class.border-gray-200]="!hasError(personalDetailsForm, 'maritalStatus', 'required')"
+                  [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'maritalStatus', 'required')">
+                  <option value="" disabled>Select marital status</option>
+                  @for (status of maritalStatuses; track status) {
+                  <option [value]="status">{{ status }}</option>
+                  }
+                </select>
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </div>
+              </div>
+              @if (hasError(personalDetailsForm, 'maritalStatus', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please select marital status</span>
+                </div>
+              }
+            </div>
+
+            <!-- Height -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.height') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="number" formControlName="height"
+                class="w-full border rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(personalDetailsForm, 'height', 'required')"
+                [class.border-red-200]="hasError(personalDetailsForm, 'height', 'required')"
+                [class.focus:ring-red-100]="hasError(personalDetailsForm, 'height', 'required')"
+                [class.bg-white]="!hasError(personalDetailsForm, 'height', 'required')"
+                [class.border-gray-200]="!hasError(personalDetailsForm, 'height', 'required')"
+                [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'height', 'required')"
+                placeholder="Enter height in cm">
+              @if (hasError(personalDetailsForm, 'height', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide height</span>
+                </div>
+              }
+            </div>
+
+            <!-- Weight -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.weight') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="number" formControlName="weight"
+                class="w-full border rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(personalDetailsForm, 'weight', 'required')"
+                [class.border-red-200]="hasError(personalDetailsForm, 'weight', 'required')"
+                [class.focus:ring-red-100]="hasError(personalDetailsForm, 'weight', 'required')"
+                [class.bg-white]="!hasError(personalDetailsForm, 'weight', 'required')"
+                [class.border-gray-200]="!hasError(personalDetailsForm, 'weight', 'required')"
+                [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'weight', 'required')"
+                placeholder="Enter weight in kg">
+              @if (hasError(personalDetailsForm, 'weight', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide weight</span>
+                </div>
+              }
+            </div>
+
+            <!-- Mobile Number -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.mobile') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="text" formControlName="mobileNumber"
+                class="w-full border rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(personalDetailsForm, 'mobileNumber', 'required')"
+                [class.border-red-200]="hasError(personalDetailsForm, 'mobileNumber', 'required')"
+                [class.focus:ring-red-100]="hasError(personalDetailsForm, 'mobileNumber', 'required')"
+                [class.bg-white]="!hasError(personalDetailsForm, 'mobileNumber', 'required')"
+                [class.border-gray-200]="!hasError(personalDetailsForm, 'mobileNumber', 'required')"
+                [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'mobileNumber', 'required')"
+                placeholder="Enter mobile number">
+              @if (hasError(personalDetailsForm, 'mobileNumber', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide mobile number</span>
+                </div>
+              }
+            </div>
+
+            <!-- Email Address -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.email') }}
+              </label>
+              <input type="email" formControlName="emailAddress"
+                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 focus:ring-gray-300 transition-all"
+                placeholder="Enter email address (optional)">
+            </div>
+
+            <!-- Residential Address -->
+            <div>
+              <label class="block text-sm font-bold text-[#4b5563] mb-2">
+                {{ ts.translate('form.residential') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="text" formControlName="residentialAddress"
+                class="w-full border rounded-lg px-4 py-3 text-sm placeholder-[#9ca3b7] focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(personalDetailsForm, 'residentialAddress', 'required')"
+                [class.border-red-200]="hasError(personalDetailsForm, 'residentialAddress', 'required')"
+                [class.focus:ring-red-100]="hasError(personalDetailsForm, 'residentialAddress', 'required')"
+                [class.bg-white]="!hasError(personalDetailsForm, 'residentialAddress', 'required')"
+                [class.border-gray-200]="!hasError(personalDetailsForm, 'residentialAddress', 'required')"
+                [class.focus:ring-gray-300]="!hasError(personalDetailsForm, 'residentialAddress', 'required')"
+                placeholder="Eg: Kigali/Gasabo/Remera/">
+              @if (hasError(personalDetailsForm, 'residentialAddress', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide residential address</span>
+                </div>
+              }
+            </div>
+
+          </form>
+        </div>
+        }
+
+        <!-- Step 2: Employment -->
+        @if (currentStep() === 2) {
+        <div class="animate-fade-in">
+          <h3 class="text-xl font-bold text-[#3b4a5a] mb-8 tracking-tight">2. {{ ts.translate('form.employment') }}</h3>
+
+          <form [formGroup]="employmentForm" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+            <!-- Employer -->
+            <div>
+              <label class="block text-md font-medium text-[#535c6a] mb-2">
+                {{ ts.translate('form.employer') }} <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <select formControlName="employer"
+                  class="w-full border rounded-xl px-4 py-4 text-md text-[#535c6a] focus:outline-none focus:ring-1 transition-all appearance-none cursor-pointer"
+                  [class.bg-red-50/50]="hasError(employmentForm, 'employer', 'required')"
+                  [class.border-red-200]="hasError(employmentForm, 'employer', 'required')"
+                  [class.focus:ring-red-100]="hasError(employmentForm, 'employer', 'required')"
+                  [class.bg-gray-50/50]="!hasError(employmentForm, 'employer', 'required')"
+                  [class.border-gray-100]="!hasError(employmentForm, 'employer', 'required')"
+                  [class.focus:ring-gray-300]="!hasError(employmentForm, 'employer', 'required')">
+                  <option value="" disabled selected>Select employer</option>
+                  <option value="Employer 1">Employer 1</option>
+                  <option value="Employer 2">Employer 2</option>
+                </select>
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </div>
+              </div>
+              @if (hasError(employmentForm, 'employer', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please select employer</span>
+                </div>
+              }
+            </div>
+
+            <!-- Employee Number -->
+            <div>
+              <label class="block text-md font-medium text-[#535c6a] mb-2">
+                {{ ts.translate('form.employee_no') }}
+              </label>
+              <input type="text" formControlName="employeeNumber"
+                class="w-full border border-gray-200 rounded-xl px-4 py-4 text-md text-[#535c6a] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300 transition-all"
+                placeholder="Enter employee number">
+            </div>
+
+            <!-- Job Occupation -->
+            <div>
+              <label class="block text-md font-medium text-[#535c6a] mb-2">
+                {{ ts.translate('form.job') }} <span class="text-red-500">*</span>
+              </label>
+              <input type="text" formControlName="jobOccupation"
+                class="w-full border rounded-xl px-4 py-4 text-md text-[#535c6a] placeholder-gray-400 focus:outline-none focus:ring-1 transition-all"
+                [class.bg-red-50/50]="hasError(employmentForm, 'jobOccupation', 'required')"
+                [class.border-red-200]="hasError(employmentForm, 'jobOccupation', 'required')"
+                [class.focus:ring-red-100]="hasError(employmentForm, 'jobOccupation', 'required')"
+                [class.bg-white]="!hasError(employmentForm, 'jobOccupation', 'required')"
+                [class.border-gray-200]="!hasError(employmentForm, 'jobOccupation', 'required')"
+                [class.focus:ring-gray-300]="!hasError(employmentForm, 'jobOccupation', 'required')"
+                placeholder="Enter job occupation">
+              @if (hasError(employmentForm, 'jobOccupation', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide job occupation</span>
+                </div>
+              }
+            </div>
+
+            <!-- Date of Joining -->
+            <div>
+              <label class="block text-md font-medium text-[#535c6a] mb-2">
+                {{ ts.translate('form.joining_date') }} <span class="text-red-500">*</span>
+              </label>
+              <div class="relative cursor-pointer group h-[58px]" (click)="dojInput.showPicker()">
+                <!-- Visible UI -->
+                <div class="absolute inset-0 border rounded-xl px-4 py-4 text-md flex items-center justify-between transition-all bg-white"
+                  [class.bg-red-50/50]="hasError(employmentForm, 'dateOfJoining', 'required')"
+                  [class.border-red-200]="hasError(employmentForm, 'dateOfJoining', 'required')"
+                  [class.border-gray-200]="!hasError(employmentForm, 'dateOfJoining', 'required')"
+                  [class.ring-1]="employmentForm.get('dateOfJoining')?.value"
+                  [class.ring-gray-300]="employmentForm.get('dateOfJoining')?.value && !hasError(employmentForm, 'dateOfJoining', 'required')"
+                  [class.ring-red-100]="employmentForm.get('dateOfJoining')?.value && hasError(employmentForm, 'dateOfJoining', 'required')">
+                  
+                  <span class="text-[#535c6a]" [class.text-transparent]="!employmentForm.get('dateOfJoining')?.value">
+                    {{ formatDate(employmentForm.get('dateOfJoining')?.value) }}
+                  </span>
+
+                  <button type="button" class="h-full px-4 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors border-l border-gray-100 bg-gray-50/50 group-hover:bg-gray-100/50 -mr-4 rounded-r-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Hidden Native Input -->
+                <input #dojInput type="date" formControlName="dateOfJoining"
+                  class="absolute inset-0 w-full h-full opacity-0 pointer-events-none">
+              </div>
+              @if (hasError(employmentForm, 'dateOfJoining', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">Please provide date of joining</span>
+                </div>
+              }
+            </div>
+          </form>
+        </div>
+        }
+
+        <!-- Step 3: Medical -->
+        @if (currentStep() === 3) {
+        <div class="animate-fade-in" [formGroup]="medicalForm">
+          <h3 class="text-xl font-bold text-[#3b4a5a] mb-8 tracking-tight">3. {{ ts.translate('form.medical_short_q') }}</h3>
+
+          <!-- Q1 -->
+          <div class="bg-gray-50/50 rounded-2xl p-8 mb-6 flex items-center justify-between group">
+            <span class="text-[1.05rem] font-medium text-[#535c6a]">1. Are you currently in a good state of health?</span>
+            <div class="flex gap-10">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" formControlName="goodHealth" value="Yes" 
+                  class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                <span class="text-md text-[#535c6a]">Yes</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" formControlName="goodHealth" value="No" 
+                  class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                <span class="text-md text-[#535c6a]">No</span>
+              </label>
+            </div>
+            @if (hasError(medicalForm, 'goodHealth', 'required')) {
+              <div class="flex items-center gap-2 text-red-500 mt-4 animate-fade-in">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                </svg>
+                <span class="text-xs font-medium">Please answer this question</span>
+              </div>
+            }
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-gray-50/50 rounded-2xl p-8 mb-6 flex items-center justify-between group">
+            <span class="text-[1.05rem] font-medium text-[#535c6a]">2. Have you been hospitalized in the last 2 years?</span>
+            <div class="flex gap-10">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" formControlName="recentHospitalization" value="Yes" 
+                  class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                <span class="text-md text-[#535c6a]">Yes</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" formControlName="recentHospitalization" value="No" 
+                  class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                <span class="text-md text-[#535c6a]">No</span>
+              </label>
+            </div>
+            @if (hasError(medicalForm, 'recentHospitalization', 'required')) {
+              <div class="flex items-center gap-2 text-red-500 mt-4 animate-fade-in">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                </svg>
+                <span class="text-xs font-medium">Please answer this question</span>
+              </div>
+            }
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-gray-50/50 rounded-2xl p-8 mb-6">
+            <p class="text-[1.05rem] font-medium text-[#535c6a] mb-8">3. Have you ever been diagnosed or treated for:</p>
+            
+            <div class="space-y-6">
+              <!-- Sub-items with aligned radios -->
+              @for (item of [
+                { id: 'heartCondition', label: 'Heart condition / Hypertension' },
+                { id: 'diabetes', label: 'Diabetes' },
+                { id: 'cancer', label: 'Cancer' },
+                { id: 'chronicDisease', label: 'Chronic kidney, liver or lung disease' },
+                { id: 'hiv', label: 'HIV/AIDS' }
+              ]; track item.id) {
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between group">
+                    <span class="text-[1.05rem] text-[#535c6a]">- {{ item.label }}</span>
+                    <div class="flex gap-10">
+                      <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="radio" [formControlName]="item.id" value="Yes" 
+                          class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                        <span class="text-md text-[#535c6a]">Yes</span>
+                      </label>
+                      <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="radio" [formControlName]="item.id" value="No" 
+                          class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                        <span class="text-md text-[#535c6a]">No</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Conditional sub-input for chronicDisease -->
+                  @if (item.id === 'chronicDisease' && medicalForm.get('chronicDisease')?.value === 'Yes') {
+                  <div class="flex justify-end pr-2 animate-fade-in">
+                    <div class="w-[300px] space-y-3">
+                      <label class="block text-sm font-bold text-gray-400 uppercase tracking-tight">If yes, which one(s) <span class="text-red-500">*</span></label>
+                      <input type="text" formControlName="chronicDiseaseDetails"
+                        class="w-full border rounded-xl px-4 py-3 text-sm text-[#535c6a] placeholder-gray-300 focus:outline-none focus:ring-1 transition-all shadow-sm"
+                        [class.bg-red-50/50]="hasError(medicalForm, 'chronicDiseaseDetails', 'required')"
+                        [class.border-red-200]="hasError(medicalForm, 'chronicDiseaseDetails', 'required')"
+                        [class.focus:ring-red-100]="hasError(medicalForm, 'chronicDiseaseDetails', 'required')"
+                        [class.bg-white]="!hasError(medicalForm, 'chronicDiseaseDetails', 'required')"
+                        [class.border-gray-100]="!hasError(medicalForm, 'chronicDiseaseDetails', 'required')"
+                        [class.focus:ring-red-100]="!hasError(medicalForm, 'chronicDiseaseDetails', 'required')"
+                        placeholder="Specify chronic disease(s)">
+                      
+                      @if (hasError(medicalForm, 'chronicDiseaseDetails', 'required')) {
+                      <div class="flex items-center gap-2 text-red-500 mt-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                        </svg>
+                        <span class="text-xs font-medium">Please provide if yes, which one(s)</span>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-gray-50/50 rounded-2xl p-8 mb-6 flex items-center justify-between group">
+            <span class="text-[1.05rem] font-medium text-[#535c6a]">4. Are you taking any regular medication?</span>
+            <div class="flex gap-10">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" formControlName="regularMedication" value="Yes" 
+                  class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                <span class="text-md text-[#535c6a]">Yes</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" formControlName="regularMedication" value="No" 
+                  class="w-5 h-5 border-2 border-gray-300 text-[#991a21] focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+                <span class="text-md text-[#535c6a]">No</span>
+              </label>
+            </div>
+            @if (hasError(medicalForm, 'regularMedication', 'required')) {
+              <div class="flex items-center gap-2 text-red-500 mt-4 animate-fade-in">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                </svg>
+                <span class="text-xs font-medium">Please answer this question</span>
+              </div>
+            }
+          </div>
+
+          <!-- Conditional Medical Details -->
+          @if (hasAnyMedicalYes()) {
+          <div class="bg-[#fffdf2] border border-[#fdf6b2] rounded-2xl p-8 mt-8 animate-fade-in shadow-sm">
+            <h4 class="text-md font-bold text-[#854d0e] mb-6 uppercase tracking-tight">If YES to any above, provide brief details:</h4>
+            
+            <div class="space-y-4">
+              <label class="block text-md font-medium text-[#535c6a]">Medical Details <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <textarea formControlName="medicalDetails"
+                  class="w-full border-none rounded-xl px-4 py-4 text-md text-[#535c6a] placeholder-gray-300 focus:outline-none focus:ring-1 min-h-[140px] resize-none transition-all"
+                  [class.bg-red-50/50]="hasError(medicalForm, 'medicalDetails', 'required')"
+                  [class. focus:ring-red-100]="hasError(medicalForm, 'medicalDetails', 'required')"
+                  [class.bg-transparent]="!hasError(medicalForm, 'medicalDetails', 'required')"
+                  placeholder="Provide brief details of any medical conditions, treatments, or medications"></textarea>
+              </div>
+
+              @if (hasError(medicalForm, 'medicalDetails', 'required')) {
+              <div class="flex items-center gap-2 text-red-500 mt-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                </svg>
+                <span class="text-md font-medium">Please provide medical details</span>
+              </div>
+              }
+            </div>
+          </div>
+          }
+        </div>
+        }
+
+        <!-- Step 4: Beneficiaries -->
+        @if (currentStep() === 4) {
+        <div class="animate-fade-in" [formGroup]="beneficiariesForm">
+          <div class="mb-12">
+            <h3 class="text-xl font-bold text-[#3b4a5a] mb-2 tracking-tight uppercase">4. {{ ts.translate('form.beneficiary_details') }}</h3>
+            <p class="text-sm text-gray-400 italic mb-8">{{ ts.translate('form.beneficiary_optional') }}</p>
+
+            @if (beneficiaries.length === 0) {
+            <div class="bg-gray-50 border border-gray-100 rounded-2xl p-12 text-center mb-6">
+              <p class="text-md text-gray-500">{{ ts.translate('form.beneficiary_none') }}</p>
+            </div>
+            } @else {
+            <div class="overflow-x-auto mb-6">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50/80">
+                  <tr>
+                    <th class="p-4 text-xs font-bold text-gray-500 uppercase tracking-tight first:rounded-l-xl">{{ ts.translate('form.names') }}</th>
+                    <th class="p-4 text-xs font-bold text-gray-500 uppercase tracking-tight">{{ ts.translate('form.relationship') }}</th>
+                    <th class="p-4 text-xs font-bold text-gray-500 uppercase tracking-tight">{{ ts.translate('form.id_short') }}</th>
+                    <th class="p-4 text-xs font-bold text-gray-500 uppercase tracking-tight">{{ ts.translate('form.contact_short') }}</th>
+                    <th class="p-4 text-xs font-bold text-gray-500 uppercase tracking-tight">%</th>
+                    <th class="p-4 text-xs font-bold text-gray-500 uppercase tracking-tight last:rounded-r-xl">{{ ts.translate('form.action') }}</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="beneficiaries">
+                  @for (beneficiary of beneficiaries.controls; track $index) {
+                  <tr [formGroupName]="$index" class="border-b border-gray-50 animate-fade-in group">
+                    <td class="p-4">
+                      <input type="text" formControlName="name" 
+                         class="w-full border rounded-lg px-3 py-2 text-sm text-[#535c6a] focus:outline-none focus:ring-1 transition-all"
+                        [class.bg-red-50/50]="hasError(beneficiary, 'name', 'required')"
+                        [class.border-red-200]="hasError(beneficiary, 'name', 'required')"
+                        [class.focus:ring-red-100]="hasError(beneficiary, 'name', 'required')"
+                        [class.bg-white]="!hasError(beneficiary, 'name', 'required')"
+                        [class.border-gray-100]="!hasError(beneficiary, 'name', 'required')"
+                        [class.focus:ring-gray-200]="!hasError(beneficiary, 'name', 'required')"
+                        [placeholder]="ts.translate('form.full_name')">
+                    </td>
+                    <td class="p-4">
+                      <select formControlName="relationship" 
+                        class="w-full border rounded-lg px-3 py-2 text-sm text-[#535c6a] focus:outline-none focus:ring-1 transition-all appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22currentColor%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20d%3D%22m19%209-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1rem] bg-[right_0.75rem_center] bg-no-repeat cursor-pointer"
+                        [class.bg-red-50/50]="hasError(beneficiary, 'relationship', 'required')"
+                        [class.border-red-200]="hasError(beneficiary, 'relationship', 'required')"
+                        [class.focus:ring-red-100]="hasError(beneficiary, 'relationship', 'required')"
+                        [class.bg-white]="!hasError(beneficiary, 'relationship', 'required')"
+                        [class.border-gray-100]="!hasError(beneficiary, 'relationship', 'required')"
+                        [class.focus:ring-gray-200]="!hasError(beneficiary, 'relationship', 'required')">
+                        <option value="">{{ ts.translate('form.select') }}</option>
+                        <option value="Spouse">{{ ts.translate('form.relationship_spouse') }}</option>
+                        <option value="Child">{{ ts.translate('form.relationship_child') }}</option>
+                        <option value="Parent">{{ ts.translate('form.relationship_parent') }}</option>
+                        <option value="Sibling">{{ ts.translate('form.relationship_sibling') }}</option>
+                        <option value="Other">{{ ts.translate('form.relationship_other') }}</option>
+                      </select>
+                    </td>
+                    <td class="p-4">
+                      <input type="text" formControlName="nationalId" 
+                        class="w-full border rounded-lg px-3 py-2 text-sm text-[#535c6a] focus:outline-none focus:ring-1 transition-all"
+                        [class.bg-red-50/50]="hasError(beneficiary, 'nationalId', 'required')"
+                        [class.border-red-200]="hasError(beneficiary, 'nationalId', 'required')"
+                        [class.focus:ring-red-100]="hasError(beneficiary, 'nationalId', 'required')"
+                        [class.bg-white]="!hasError(beneficiary, 'nationalId', 'required')"
+                        [class.border-gray-100]="!hasError(beneficiary, 'nationalId', 'required')"
+                        [class.focus:ring-gray-200]="!hasError(beneficiary, 'nationalId', 'required')"
+                        [placeholder]="ts.translate('form.id_placeholder')">
+                    </td>
+                    <td class="p-4">
+                      <input type="text" formControlName="contact" 
+                        class="w-full border rounded-lg px-3 py-2 text-sm text-[#535c6a] focus:outline-none focus:ring-1 transition-all"
+                        [class.bg-red-50/50]="hasError(beneficiary, 'contact', 'required')"
+                        [class.border-red-200]="hasError(beneficiary, 'contact', 'required')"
+                        [class.focus:ring-red-100]="hasError(beneficiary, 'contact', 'required')"
+                        [class.bg-white]="!hasError(beneficiary, 'contact', 'required')"
+                        [class.border-gray-100]="!hasError(beneficiary, 'contact', 'required')"
+                        [class.focus:ring-gray-200]="!hasError(beneficiary, 'contact', 'required')"
+                        [placeholder]="ts.translate('form.phone_placeholder')">
+                    </td>
+                    <td class="p-4">
+                      <input type="number" formControlName="percentage" 
+                        class="w-16 border rounded-lg px-3 py-2 text-sm text-[#535c6a] focus:outline-none focus:ring-1 transition-all"
+                        [class.bg-red-50/50]="hasError(beneficiary, 'percentage', 'required')"
+                        [class.border-red-200]="hasError(beneficiary, 'percentage', 'required')"
+                        [class.bg-white]="!hasError(beneficiary, 'percentage', 'required')"
+                        [class.border-gray-100]="!hasError(beneficiary, 'percentage', 'required')"
+                        placeholder="%">
+                    </td>
+                    <td class="p-4">
+                      <button (click)="removeBeneficiary($index)" class="text-[#991a21] font-bold text-sm hover:underline">{{ ts.translate('form.remove') }}</button>
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            }
+
+            <div class="flex flex-col items-end gap-6">
+              <button (click)="addBeneficiary()" class="bg-white border border-gray-100 rounded-xl px-6 py-2 shadow-sm text-[#991a21] font-bold text-sm hover:bg-gray-50 transition-all flex items-center gap-2">
+                <span class="text-lg">+</span> {{ ts.translate('form.beneficiary_add') }}
+              </button>
+
+              @if (beneficiaries.length > 0) {
+              <div class="w-full p-8 bg-[#f0f7ff] rounded-2xl flex flex-col gap-2 border border-[#e0efff] animate-fade-in shadow-sm">
+                <span class="text-md font-bold text-[#3b4a5a]">{{ ts.translate('form.total_allocation') }}: {{ totalAllocation }}%</span>
+                <p class="text-sm text-[#535c6a]">{{ ts.translate('form.allocation_msg') }}</p>
+                @if (beneficiaries.touched && !isAllocationValid()) {
+                  <span class="text-xs font-bold text-red-500 uppercase mt-1">{{ ts.translate('form.allocation_error') }}</span>
+                }
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="pt-8 border-t border-gray-50">
+            <h3 class="text-xl font-bold text-[#3b4a5a] mb-8 tracking-tight uppercase">5. {{ ts.translate('form.sharing_title') }}</h3>
+            
+            <div class="space-y-6">
+              <label class="flex items-start gap-4 p-8 bg-gray-50/30 rounded-2xl cursor-pointer group hover:bg-gray-50/50 transition-all">
+                <input type="checkbox" formControlName="sharingOption" 
+                  class="mt-1.5 w-5 h-5 border-2 border-gray-300 text-[#991a21] rounded focus:ring-[#991a21] focus:ring-offset-0 transition-all">
+                <span class="text-[1.05rem] text-[#535c6a] leading-relaxed">
+                  {{ ts.translate('form.sharing_label') }}
+                </span>
+              </label>
+
+              <!-- Conditional Spouse Details -->
+              @if (beneficiariesForm.get('sharingOption')?.value) {
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-8 animate-fade-in">
+                <div class="space-y-3">
+                  <label class="block text-md font-medium text-[#535c6a]">{{ ts.translate('form.spouse_name') }} <span class="text-red-500">*</span></label>
+                  <input type="text" formControlName="spouseName" 
+                    class="w-full border rounded-xl px-6 py-4 text-md text-[#535c6a] placeholder-gray-300 focus:outline-none focus:ring-1 transition-all shadow-sm"
+                    [class.bg-red-50/50]="hasError(beneficiariesForm, 'spouseName', 'required')"
+                    [class.border-red-200]="hasError(beneficiariesForm, 'spouseName', 'required')"
+                    [class.focus:ring-red-100]="hasError(beneficiariesForm, 'spouseName', 'required')"
+                    [class.bg-white]="!hasError(beneficiariesForm, 'spouseName', 'required')"
+                    [class.border-gray-100]="!hasError(beneficiariesForm, 'spouseName', 'required')"
+                    [class.focus:ring-gray-200]="!hasError(beneficiariesForm, 'spouseName', 'required')"
+                    [placeholder]="ts.translate('form.spouse_name_placeholder')">
+                  @if (hasError(beneficiariesForm, 'spouseName', 'required')) {
+                    <div class="flex items-center gap-2 text-red-500 mt-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                      </svg>
+                      <span class="text-xs font-medium">{{ ts.translate('form.spouse_name_error') }}</span>
+                    </div>
+                  }
+                </div>
+                <div class="space-y-3">
+                  <label class="block text-md font-medium text-[#535c6a]">{{ ts.translate('form.dob') }} <span class="text-red-500">*</span></label>
+                  <div class="relative cursor-pointer group h-[58px]" (click)="spouseDobInput.showPicker()">
+                    <!-- Visible UI -->
+                    <div class="absolute inset-0 border rounded-xl px-6 py-4 text-md flex items-center justify-between transition-all bg-white"
+                      [class.bg-red-50/50]="hasError(beneficiariesForm, 'spouseDob', 'required')"
+                      [class.border-red-200]="hasError(beneficiariesForm, 'spouseDob', 'required')"
+                      [class.border-gray-100]="!hasError(beneficiariesForm, 'spouseDob', 'required')"
+                      [class.ring-1]="beneficiariesForm.get('spouseDob')?.value"
+                      [class.ring-gray-200]="beneficiariesForm.get('spouseDob')?.value && !hasError(beneficiariesForm, 'spouseDob', 'required')"
+                      [class.ring-red-100]="beneficiariesForm.get('spouseDob')?.value && hasError(beneficiariesForm, 'spouseDob', 'required')">
+                      
+                      <span class="text-[#535c6a]" [class.text-transparent]="!beneficiariesForm.get('spouseDob')?.value">
+                        {{ formatDate(beneficiariesForm.get('spouseDob')?.value) }}
+                      </span>
+
+                      <button type="button" class="h-full px-4 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors border-l border-gray-100 bg-gray-50/50 group-hover:bg-gray-100/50 -mr-6 rounded-r-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- Hidden Native Input -->
+                    <input #spouseDobInput type="date" formControlName="spouseDob"
+                      class="absolute inset-0 w-full h-full opacity-0 pointer-events-none">
+                  </div>
+                  @if (hasError(beneficiariesForm, 'spouseDob', 'required')) {
+                    <div class="flex items-center gap-2 text-red-500 mt-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                      </svg>
+                      <span class="text-xs font-medium">{{ ts.translate('form.dob_error') }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+              }
+
+              <div class="p-8 bg-[#f0f7ff] rounded-2xl flex gap-4 border border-[#e0efff]">
+                <div class="shrink-0 text-[#0070f3] mt-1">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </div>
+                <div class="text-sm text-[#004a99] leading-relaxed">
+                  <p class="font-bold mb-2">{{ ts.translate('form.note') }}: <span class="font-medium">{{ ts.translate('form.note_content') }}</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+        <!-- Step 5: Declaration -->
+        @if (currentStep() === 5) {
+        <div [formGroup]="declarationForm" class="p-10 animate-fade-in">
+          <h3 class="text-xl font-bold text-[#3b4a5a] mb-8 tracking-tight uppercase">5. {{ ts.translate('form.declaration_title') }}</h3>
+
+          <div class="bg-gray-50/50 rounded-2xl p-8 mb-8 space-y-4 text-[#535c6a] text-[1.05rem] leading-relaxed">
+            <p><span class="font-bold">1.</span> {{ ts.translate('form.declaration_1') }}</p>
+            <p><span class="font-bold">2.</span> {{ ts.translate('form.declaration_2') }}</p>
+            <p><span class="font-bold">3.</span> {{ ts.translate('form.declaration_3') }}</p>
+            <p><span class="font-bold">4.</span> {{ ts.translate('form.declaration_4') }}</p>
+          </div>
+
+          <div class="space-y-8">
+            <div class="space-y-3">
+              <label class="block text-md font-medium text-[#535c6a]">{{ ts.translate('form.signature_label') }} <span class="text-red-500">*</span></label>
+              <input type="text" formControlName="signature"
+                class="w-full border rounded-xl px-6 py-4 text-md text-[#535c6a] placeholder-gray-300 focus:outline-none focus:ring-1 transition-all shadow-sm"
+                [class.bg-red-50/50]="hasError(declarationForm, 'signature', 'required')"
+                [class.border-red-200]="hasError(declarationForm, 'signature', 'required')"
+                [class.focus:ring-red-100]="hasError(declarationForm, 'signature', 'required')"
+                [class.bg-white]="!hasError(declarationForm, 'signature', 'required')"
+                [class.border-gray-100]="!hasError(declarationForm, 'signature', 'required')"
+                [class.focus:ring-gray-200]="!hasError(declarationForm, 'signature', 'required')"
+                [placeholder]="ts.translate('form.signature_placeholder')">
+              @if (hasError(declarationForm, 'signature', 'required')) {
+                <div class="flex items-center gap-2 text-red-500 mt-1 animate-fade-in">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span class="text-xs font-medium">{{ ts.translate('form.signature_error') }}</span>
+                </div>
+              }
+            </div>
+
+            <label class="flex items-start gap-4 cursor-pointer group">
+              <input type="checkbox" formControlName="isAgreed"
+                class="mt-1.5 w-5 h-5 border-2 border-gray-300 text-[#991a21] rounded focus:ring-[#991a21] focus:ring-offset-0 transition-all cursor-pointer">
+              <span class="text-[1.05rem] text-[#535c6a] leading-relaxed">
+                {{ ts.translateWithParam('form.declaration_consent', { name: personalDetailsForm.get('fullName')?.value || '...' }) }}
+              </span>
+            </label>
+            @if (hasError(declarationForm, 'isAgreed', 'requiredTrue')) {
+              <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+                </svg>
+                <span class="text-xs font-medium">{{ ts.translate('form.agree_error') }}</span>
+              </div>
+            }
+          </div>
+        </div>
+        }
+
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="px-10 py-8 flex justify-between items-center border-t border-gray-50">
+
+        <button (click)="prevStep()" [disabled]="currentStep() === 1"
+          class="flex items-center gap-2 px-8 py-3 border border-gray-200 rounded-xl text-md font-bold text-[#3b4a5a] hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          {{ ts.translate('form.previous') }}
+        </button>
+
+        @if (currentStep() < totalSteps) {
+        <button (click)="nextStep()" [disabled]="!canProceed()"
+          class="flex items-center gap-2 px-12 py-3 bg-[#c48e8e] text-white rounded-xl text-md font-bold shadow-sm hover:bg-[#b57a7a] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+          {{ ts.translate('form.next') }}
+          <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+        } @else {
+        <button (click)="onSubmit()" [disabled]="declarationForm.invalid"
+          class="flex items-center gap-2 px-12 py-3 bg-[#c48e8e] text-white rounded-xl text-md font-bold shadow-sm hover:bg-[#b57a7a] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+          </svg>
+          {{ ts.translate('form.submit_declaration') }}
+        </button>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- Additional Info -->
+    <div class="mt-8 text-center text-[10px] text-gray-400 uppercase tracking-widest">
+      © SONARWA LIFE INSURANCE - MEMBER DECLARATION
+    </div>
+
+  </div>
+
+  <!-- Verify ID Modal -->
+  @if (showVerifyModal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <!-- Backdrop with blur -->
+    <div class="absolute inset-0 bg-gray-900/30 backdrop-blur-[2px] animate-fade-in" (click)="closeVerifyModal()"></div>
+    
+    <!-- Modal Content -->
+    <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-8 py-6 flex justify-between items-center">
+        <h3 class="text-xl font-medium text-[#454545]">{{ ts.translate('form.verify_id') }}</h3>
+        <button (click)="closeVerifyModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="px-10 pb-10">
+        <p class="text-lg text-[#535c6a] leading-relaxed mb-6">
+          {{ ts.translate('form.verify_dob_msg') }}:<br>
+          <span class="font-extrabold text-[1.1rem] text-[#3b4a5a] tracking-tight">{{ personalDetailsForm.get('nationalId')?.value }}</span>
+        </p>
+
+        <div [formGroup]="verifyForm" class="space-y-2">
+          <label class="block text-md font-medium text-[#535c6a] mb-2">Date of Birth <span class="text-red-500">*</span></label>          <div class="relative cursor-pointer group h-[58px]" (click)="verifyDobInput.showPicker()">
+            <!-- Visible UI -->
+            <div class="absolute inset-0 border rounded-xl px-4 py-4 text-md flex items-center justify-between transition-all bg-white"
+              [class.bg-red-50/50]="hasError(verifyForm, 'verificationDob', 'required')"
+              [class.border-red-200]="hasError(verifyForm, 'verificationDob', 'required')"
+              [class.border-gray-100]="!hasError(verifyForm, 'verificationDob', 'required')"
+              [class.ring-1]="verifyForm.get('verificationDob')?.value"
+              [class.ring-gray-300]="verifyForm.get('verificationDob')?.value && !hasError(verifyForm, 'verificationDob', 'required')"
+              [class.ring-red-100]="verifyForm.get('verificationDob')?.value && hasError(verifyForm, 'verificationDob', 'required')">
+              
+              <span class="text-[#535c6a]" [class.text-transparent]="!verifyForm.get('verificationDob')?.value">
+                {{ formatDate(verifyForm.get('verificationDob')?.value) }}
+              </span>
+
+              <button type="button" class="h-full px-4 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors border-l border-gray-100 bg-gray-50/50 group-hover:bg-gray-100/50 -mr-4 rounded-r-xl">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Hidden Native Input -->
+            <input #verifyDobInput type="date" formControlName="verificationDob"
+              class="absolute inset-0 w-full h-full opacity-0 pointer-events-none">
+          </div>
+
+          
+          @if (hasError(verifyForm, 'verificationDob', 'required')) {
+          <div class="flex items-center gap-2 text-red-500 mt-2 animate-fade-in">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"></path>
+            </svg>
+            <span class="text-md font-medium">Please provide date of birth</span>
+          </div>
+          }
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-between gap-4 mt-10">
+          <button (click)="closeVerifyModal()" 
+            class="flex-1 py-4 border border-gray-200 rounded-xl text-md font-bold text-[#3b4a5a] hover:bg-gray-50 transition-all">
+            {{ ts.translate('form.cancel') }}
+          </button>
+          <button (click)="confirmVerify()" 
+            class="flex-1 py-4 bg-[#c48e8e] text-white rounded-xl text-md font-bold shadow-sm hover:bg-[#b57a7a] transition-all flex items-center justify-center gap-2">
+            {{ ts.translate('form.verify') }} 
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
